@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16a34a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Barangay Survey on Water Access</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero card">
+      <img class="seal logo-seal" src="iloilo_city_logo.png" alt="City of Iloilo official seal" />
+      <div>
+        <p class="eyebrow">Republic of the Philippines • City Government of Iloilo</p>
+        <h1>Barangay Survey on Water Access</h1>
+        <p class="sub">Offline-ready survey program based on the water access form. Saves records on this device and exports CSV/Excel.</p>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn">🌙 Dark</button>
+    </header>
+
+    <nav class="tabs card" aria-label="App sections">
+      <button type="button" class="tab active" data-tab="formPane">Form</button>
+      <button type="button" class="tab" data-tab="recordsPane">Records</button>
+      <button type="button" class="tab" data-tab="dashboardPane">Dashboard</button>
+      <button type="button" class="tab" data-tab="settingsPane">Settings</button>
+    </nav>
+
+    <main>
+      <section id="formPane" class="tabpane active">
+        <form id="surveyForm" class="form-stack">
+          <section class="card official-card">
+            <div class="official-head">
+              <img class="seal small-seal logo-seal" src="iloilo_city_logo.png" alt="City of Iloilo official seal" />
+              <div>
+                <div class="office-small">Republic of the Philippines</div>
+                <div class="office-title">City Government of Iloilo</div>
+                <div class="office-name">Office of the City Environment and Natural Resources Officer</div>
+                <div class="office-small">4/F, City Hall Bldg., Plaza Libertad, Iloilo City</div>
+              </div>
+            </div>
+            <div class="banner-title">BARANGAY SURVEY ON WATER ACCESS</div>
+          </section>
+
+          <section class="card">
+            <h2>Basic Information</h2>
+            <div class="grid two">
+              <label class="field">Name
+                <input id="name" type="text" autocomplete="name" placeholder="Name of respondent" />
+              </label>
+              <label class="field">Date and Time
+                <input id="surveyDate" type="datetime-local" />
+              </label>
+              <label class="field">District
+                <input id="district" type="text" list="districtList" placeholder="District" />
+              </label>
+              <label class="field">Barangay
+                <input id="barangay" type="text" placeholder="Barangay" />
+              </label>
+              <label class="field">Zone
+                <input id="zone" type="text" placeholder="Zone" />
+              </label>
+              <div class="field button-line">
+                <span>Quick action</span>
+                <button type="button" class="secondary" id="dateNowBtn">Set Date/Time Now</button>
+              </div>
+            </div>
+            <datalist id="districtList">
+              <option value="City Proper"></option>
+              <option value="Arevalo"></option>
+              <option value="Mandurriao"></option>
+              <option value="La Paz"></option>
+              <option value="Jaro"></option>
+              <option value="Lapuz"></option>
+              <option value="Molo"></option>
+            </datalist>
+          </section>
+
+          <section class="card">
+            <h2>Water Source and Hygiene Practices</h2>
+            <div class="grid two">
+              <label class="field">Water Source for Drinking
+                <input id="drinkingSource" type="text" placeholder="Example: Well, MIWD, refilling station" />
+              </label>
+              <label class="field">Water Source for Cooking
+                <input id="cookingSource" type="text" placeholder="Example: Well, MIWD, delivery" />
+              </label>
+              <label class="field">Hygiene Practice: Bathing
+                <input id="hygieneBathing" type="text" placeholder="Where/how water is used" />
+              </label>
+              <label class="field">Hygiene Practice: Hand Washing
+                <input id="hygieneHandwashing" type="text" placeholder="Where/how water is used" />
+              </label>
+              <label class="field">Hygiene Practice: Laundry
+                <input id="hygieneLaundry" type="text" placeholder="Where/how water is used" />
+              </label>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Water Assessment</h2>
+            <div class="group-block">
+              <div class="group-label">Well Type</div>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="wellType" value="Shallow well" /> <span>Shallow well</span></label>
+                <label class="chip"><input type="checkbox" name="wellType" value="Deep well" /> <span>Deep well</span></label>
+              </div>
+            </div>
+
+            <div class="group-block">
+              <div class="group-label">Assessment Status</div>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="assessmentStatus" value="Public" /> <span>Public</span></label>
+                <label class="chip"><input type="checkbox" name="assessmentStatus" value="Private" /> <span>Private</span></label>
+                <label class="chip"><input type="checkbox" name="assessmentStatus" value="Condemned" /> <span>Condemned</span></label>
+              </div>
+            </div>
+
+            <div class="grid three">
+              <label class="field">Number of Tabay
+                <input id="numberOfTabay" type="number" min="0" step="1" inputmode="numeric" />
+              </label>
+              <label class="field">Normal Level
+                <input id="normalLevel" type="number" min="0" step="0.01" inputmode="decimal" />
+              </label>
+              <label class="field">Present Level
+                <input id="presentLevel" type="number" min="0" step="0.01" inputmode="decimal" />
+              </label>
+            </div>
+
+            <div class="result-grid">
+              <div class="metric">
+                <span>Recharge Needed by Tabay</span>
+                <strong id="rechargeTabayDisplay">0 Tabay</strong>
+              </div>
+              <div class="metric">
+                <span>Recharge Needed in Liters</span>
+                <strong id="rechargeLitersDisplay">0 L</strong>
+              </div>
+              <div class="metric">
+                <span>Present Level Status</span>
+                <strong id="levelStatusDisplay">No data</strong>
+              </div>
+            </div>
+
+            <div class="grid three yesno-grid">
+              <div class="group-block compact">
+                <div class="group-label">Above Ground</div>
+                <div class="chips two-choice">
+                  <label class="chip"><input type="radio" name="aboveGround" value="Yes" /> <span>Yes</span></label>
+                  <label class="chip"><input type="radio" name="aboveGround" value="No" /> <span>No</span></label>
+                </div>
+              </div>
+              <div class="group-block compact">
+                <div class="group-label">Open</div>
+                <div class="chips two-choice">
+                  <label class="chip"><input type="radio" name="openWell" value="Yes" /> <span>Yes</span></label>
+                  <label class="chip"><input type="radio" name="openWell" value="No" /> <span>No</span></label>
+                </div>
+              </div>
+              <div class="group-block compact">
+                <div class="group-label">Public Access</div>
+                <div class="chips two-choice">
+                  <label class="chip"><input type="radio" name="publicAccess" value="Yes" /> <span>Yes</span></label>
+                  <label class="chip"><input type="radio" name="publicAccess" value="No" /> <span>No</span></label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Household, Family, and Activities</h2>
+            <div class="grid two">
+              <label class="field">No. of Household
+                <input id="householdCount" type="number" min="0" step="1" inputmode="numeric" />
+              </label>
+              <label class="field">No. of Family
+                <input id="familyCount" type="number" min="0" step="1" inputmode="numeric" />
+              </label>
+            </div>
+            <div class="group-block">
+              <div class="group-label">Activities on Site</div>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="activities" value="Laundry" /> <span>Laundry</span></label>
+                <label class="chip"><input type="checkbox" name="activities" value="Washing" /> <span>Washing</span></label>
+                <label class="chip"><input type="checkbox" name="activities" value="Bathing" /> <span>Bathing</span></label>
+              </div>
+            </div>
+            <label class="field">Remarks
+              <textarea id="remarks" placeholder="Write remarks here..."></textarea>
+            </label>
+          </section>
+
+          <section class="card">
+            <h2>Interviewer, GPS, Photo, and Signature</h2>
+            <div class="grid two">
+              <label class="field">Name of Interviewer
+                <input id="interviewer" type="text" placeholder="Interviewer name" />
+              </label>
+              <label class="field">Latitude
+                <input id="gpsLat" type="number" step="any" inputmode="decimal" placeholder="Auto or manual" />
+              </label>
+              <label class="field">Longitude
+                <input id="gpsLng" type="number" step="any" inputmode="decimal" placeholder="Auto or manual" />
+              </label>
+              <div class="field button-line">
+                <span>GPS</span>
+                <button type="button" id="gpsBtn">Detect GPS</button>
+              </div>
+              <label class="field">Photo File Name
+                <input id="photoName" type="text" readonly />
+              </label>
+              <div class="field button-line">
+                <span>Photo</span>
+                <button type="button" class="secondary" id="photoBtn">Take or Choose Photo</button>
+              </div>
+            </div>
+            <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
+            <img id="photoPreview" class="photo-preview" alt="Photo preview" />
+
+            <div class="signature-box">
+              <div class="signature-head">
+                <label>Signature</label>
+                <button type="button" class="ghost small-btn" id="clearSignatureBtn">Clear Signature</button>
+              </div>
+              <canvas id="signatureCanvas" width="900" height="260" aria-label="Signature canvas"></canvas>
+              <p class="hint">Use finger/mouse to sign. Signature is saved with the record.</p>
+            </div>
+          </section>
+
+          <section class="sticky-actions">
+            <button type="button" class="success" id="saveBtn">Save Record</button>
+            <button type="button" class="secondary" id="printCurrentBtn">Print Current Form</button>
+            <button type="button" class="ghost" id="clearBtn">Clear Form</button>
+          </section>
+        </form>
+      </section>
+
+      <section id="recordsPane" class="tabpane">
+        <section class="card records-header">
+          <div>
+            <h2>Saved Records Table View</h2>
+            <p class="sub">Records are saved offline on this device using local storage.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="exportCsvBtn">Export CSV</button>
+            <button type="button" class="secondary" id="exportExcelBtn">Export Excel</button>
+            <button type="button" class="danger" id="deleteAllBtn">Delete All</button>
+          </div>
+        </section>
+        <section class="card">
+          <div id="recordCards" class="record-cards"></div>
+          <div class="table-wrap">
+            <table id="recordsTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="dashboardPane" class="tabpane">
+        <section class="card dashboard-card">
+          <div class="dashboard-head">
+            <div>
+              <h2>Dashboard</h2>
+              <p class="sub">Automatic summary from saved barangay water access survey records.</p>
+            </div>
+            <div class="clock-card">
+              <span>Digital Clock</span>
+              <strong id="digitalClock">--:--:--</strong>
+              <small id="digitalDate">---</small>
+            </div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="metric big"><span>Total Surveys</span><strong id="dashRecords">0</strong></div>
+            <div class="metric big"><span>Total Households</span><strong id="dashHouseholds">0</strong></div>
+            <div class="metric big"><span>Total Families</span><strong id="dashFamilies">0</strong></div>
+            <div class="metric big"><span>Shallow Wells</span><strong id="dashShallow">0</strong></div>
+            <div class="metric big"><span>Deep Wells</span><strong id="dashDeep">0</strong></div>
+            <div class="metric big"><span>Total Recharge Needed</span><strong id="dashRecharge">0 Tabay</strong></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="settingsPane" class="tabpane">
+        <section class="card">
+          <h2>Offline App and GitHub Notes</h2>
+          <div class="notice" id="offlineStatus">Checking connection...</div>
+          <p class="sub">Upload these files to GitHub Pages: <strong>index.html</strong>, <strong>styles.css</strong>, <strong>app.js</strong>, <strong>manifest.json</strong>, <strong>sw.js</strong>, <strong>iloilo_city_logo.png</strong>, <strong>icon-192.png</strong>, and <strong>icon-512.png</strong>.</p>
+          <button type="button" id="installBtn">Install App</button>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
